@@ -179,17 +179,8 @@ static int testResult(int testNum,
             asmResult,
             s1);
 
-#if USING_HW 
-    // send the string over the serial bus using the UART
-    DMAC_ChannelTransfer(DMAC_CHANNEL_0, uartTxBuffer, \
-        (const void *)&(SERCOM5_REGS->USART_INT.SERCOM_DATA), \
-        strlen((const char*)uartTxBuffer));
-        // spin here until the UART has completed transmission
-        // and the timer has expired
-        //while  (false == isUSARTTxComplete ); 
-        while (isUSARTTxComplete == false);
-#endif
-
+    printf((char *)uartTxBuffer);
+    
     return *failCount;
     
 }
