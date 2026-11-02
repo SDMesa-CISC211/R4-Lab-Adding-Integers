@@ -279,6 +279,7 @@ void loop ( void )
                 ); 
         printf((char*)uartTxBuffer);
         finiText = "";  // only send FINI the first time
+        toggleLED();
         delay(5000); // wait 5 seconds before printing again
         idleCount++;
         
