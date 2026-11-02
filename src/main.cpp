@@ -180,12 +180,10 @@ static int testResult(int testNum,
             s1);
 
     printf((char *)uartTxBuffer);
-    
+
     return *failCount;
     
 }
-
-
 
 // *****************************************************************************
 // *****************************************************************************
@@ -194,9 +192,6 @@ static int testResult(int testNum,
 // *****************************************************************************
 void loop ( void )
 {
-    
- 
-
     // initialize all the variables
     int32_t inp1 = 0;
     int32_t inp2 = 0;
@@ -248,8 +243,6 @@ void loop ( void )
         totalPassCount = totalPassCount + passCount;
         totalFailCount = totalFailCount + failCount;
 
-
-
     } // for each test case
     
     // When all test cases are complete, print the pass/fail statistics
@@ -286,10 +279,11 @@ void loop ( void )
                 ); 
         printf((char*)uartTxBuffer);
         finiText = "";  // only send FINI the first time
+        delay(5000); // wait 5 seconds before printing again
+        idleCount++;
         
     } // end - post-test forever loop
-    
-            
+        
     /* Execution should not come here during normal operation */
 }
 /*******************************************************************************
